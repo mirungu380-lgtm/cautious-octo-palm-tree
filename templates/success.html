@@ -1,0 +1,14 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Order Confirmed</title><link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}"></head>
+<body>
+  <header><h1>Order Confirmed</h1></header>
+  <main>
+    <p>Thank you, {{ customer_name }}!</p>
+    <p>Order #{{ order_id }}</p>
+    <p>Total: KSh {{ total }}</p>
+    <p>Your pickup order will be ready shortly.</p>
+    <a href="{{ url_for('index') }}">Return to menu</a>
+  </main>
+</body>
+</html>

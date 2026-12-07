@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Sales Summary</title><link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}"></head>
+<body>
+  <header><h1>Sales Summary</h1><nav><a href="{{ url_for('index') }}">Menu</a> | <a href="{{ url_for('cart') }}">Cart</a></nav></header>
+  <main>
+    <h2>Overview</h2>
+    <p>Orders: {{ summary.count }}</p>
+    <p>Total sales: KSh {{ summary.total }}</p>
+    <h2>Recent Orders</h2>
+    {% if orders %}
+      <table><thead><tr><th>Order</th><th>Customer</th><th>Total</th><th>Date</th></tr></thead><tbody>
+      {% for order in orders %}<tr><td>#{{ order.id }}</td><td>{{ order.customer_name }}</td><td>KSh {{ order.total }}</td><td>{{ order.created_at }}</td></tr>{% endfor %}
+      </tbody></table>
+    {% else %}<p>No sales yet.</p>{% endif %}
+  </main>
+</body>
+</html>

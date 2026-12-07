@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Local Coffee Shop</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <header>
+    <h1>Local Coffee Shop</h1>
+    <nav><a href="{{ url_for('index') }}">Menu</a> | <a href="{{ url_for('cart') }}">Cart</a> | <a href="{{ url_for('sales') }}">Sales</a></nav>
+  </header>
+  <main>
+    <h2>Our Menu</h2>
+    <section class="menu">
+      {% for item in menu %}
+        <article>
+          <h3>{{ item.name }}</h3>
+          <p>{{ item.description }}</p>
+          <strong>KSh {{ item.price }}</strong>
+          <form method="post" action="{{ url_for('add_to_cart') }}">
+            <input type="hidden" name="item_id" value="{{ item.id }}">
+            <button type="submit">Add to cart</button>
+          </form>
+        </article>
+      {% endfor %}
+    </section>
+  </main>
+</body>
+</html>
